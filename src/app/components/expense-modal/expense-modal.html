@@ -1,0 +1,49 @@
+<div class="fixed inset-0 flex items-center justify-center z-50 bg-black/40">
+  <div class="bg-white rounded-lg p-6 w-96 shadow-lg">
+    <h2 class="text-xl font-bold mb-4">
+      {{ expense?.id ? 'Edit Expense' : 'Add Expense' }}
+    </h2>
+
+    <!-- Description -->
+    <mat-form-field appearance="fill" class="w-full mb-3">
+      <mat-label>Description</mat-label>
+      <input matInput [(ngModel)]="editableExpense.description" />
+    </mat-form-field>
+
+    <!-- Category -->
+    <mat-form-field appearance="fill" class="w-full mb-3">
+      <mat-label>Category</mat-label>
+      <input matInput [(ngModel)]="editableExpense.category" />
+    </mat-form-field>
+
+    <!-- Amount -->
+    <mat-form-field appearance="fill" class="w-full mb-3">
+      <mat-label>Amount</mat-label>
+      <input matInput type="number" [(ngModel)]="editableExpense.amount" />
+    </mat-form-field>
+
+    <!-- Date -->
+    <mat-form-field appearance="fill" class="w-full mb-3">
+      <mat-label>Date</mat-label>
+      <input
+        matInput
+        [matDatepicker]="picker"
+        [(ngModel)]="editableExpense.date"
+      />
+      <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+
+    <!-- Notes -->
+    <mat-form-field appearance="fill" class="w-full mb-3">
+      <mat-label>Notes</mat-label>
+      <textarea matInput rows="3" [(ngModel)]="editableExpense.notes"></textarea>
+    </mat-form-field>
+
+    <!-- Buttons -->
+    <div class="flex justify-end gap-2 mt-4">
+      <button mat-button (click)="cancel()">Cancel</button>
+      <button mat-raised-button color="primary" (click)="save()">Save</button>
+    </div>
+  </div>
+</div>

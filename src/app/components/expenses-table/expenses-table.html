@@ -1,0 +1,25 @@
+<div class="overflow-x-auto bg-white rounded-lg shadow">
+  <table class="min-w-full divide-y divide-gray-200">
+    <thead class="bg-gray-100">
+      <tr>
+        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Description</th>
+        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Category</th>
+        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Amount</th>
+        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Date</th>
+        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-gray-200">
+      <tr *ngFor="let exp of expenses">
+        <td class="px-6 py-4">{{ exp.description }}</td>
+        <td class="px-6 py-4">{{ exp.category }}</td>
+        <td class="px-6 py-4 text-red-500 font-bold">€ {{ (+exp.amount).toFixed(2) }}</td>
+        <td class="px-6 py-4">{{ exp.date | date:'MM/dd/yyyy' }}</td>
+        <td class="px-6 py-4">
+          <button class="text-blue-500 mr-2" (click)="editExpense(exp)">Edit</button>
+          <button class="text-red-500" (click)="deleteExpense(exp.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

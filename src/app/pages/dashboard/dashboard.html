@@ -1,0 +1,63 @@
+<div class="p-6 bg-gray-50 min-h-screen">
+  <h1 class="text-3xl font-bold mb-6 text-gray-800">Expenses Dashboard</h1>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 mb-8">
+    <app-card-summary title="Total Expenses" [value]="'€ ' + totalAmount"></app-card-summary>
+    <app-card-summary title="Number of Entries" [value]="expensesService.expenses().length"></app-card-summary>
+    <app-card-summary 
+      title="Last Expense" 
+      [value]="expensesService.expenses().length ? expensesService.expenses()[expensesService.expenses().length-1].description : 'N/A'">
+    </app-card-summary>
+  </div>
+
+
+  <div class="mb-4 flex flex-wrap gap-4 items-center">
+    <label>
+      Period:
+      <select [(ngModel)]="filter.period" (change)="applyFilter()"
+        class="border p-1 rounded">
+        <option value="">All</option>
+        <option value="day">Today</option>
+        <option value="week">This Week</option>
+        <option value="month">This Month</option>
+      </select>
+    </label>
+
+    <label>
+      Categories:
+      <input
+        type="text"
+        placeholder="Food, Transport"
+        [(ngModel)]="filter.categories"
+        (keyup.enter)="applyFilter()"
+        class="border p-1 rounded"
+      />
+    </label>
+  </div>
+
+
+  <div class="mb-4 text-gray-600 font-medium">
+    {{ filterMessage() }}
+  </div>
+
+
+  <button
+    class="mb-4 px-4 py-2 bg-green-500 text-white rounded"
+    (click)="openModal()"
+  >
+    Add Expense
+  </button>
+
+  <app-expense-modal
+    *ngIf="showModal()"
+    [expense]="selectedExpense"
+    (saveExpense)="handleSave($event)"
+    (close)="handleClose()"
+  ></app-expense-modal>
+
+  <app-expenses-table 
+    [expenses]="expensesService.expenses()"
+    (edit)="openModal($event)"
+    (delete)="handleDelete($event)">
+  </app-expenses-table>
+</div>
